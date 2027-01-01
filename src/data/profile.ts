@@ -10,6 +10,12 @@ export interface NavItem {
   label: string;
 }
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "https://nikhil-thorat.vercel.app");
+
 export const PROFILE = {
   name: "Nikhil Thorat",
   role: "AI-Native Backend Engineer",
@@ -27,7 +33,7 @@ export const PROFILE = {
     "https://drive.google.com/drive/folders/1ITWi8YoAnW56ORAglBwlZGDzeI6U0DZg?usp=sharing",
   intro:
     "AI-native backend engineer building low-latency systems and developer tools from first principles.",
-  siteUrl: "https://iamnikhilthorat.vercel.app",
+  siteUrl: SITE_URL,
   siteTitle: "Nikhil Thorat — Backend & Systems Engineer",
   siteDescription:
     "Backend engineer and MCA student at the Department of Computer Science (SPPU), Pune. Building low-latency systems, C storage engines, and distributed Go services.",

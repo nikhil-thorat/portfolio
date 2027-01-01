@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
+import { PROFILE } from "@/data/profile";
 import { getBlogSlugs } from "@/lib/blog";
 
-const SITE_URL = "https://iamnikhilthorat.vercel.app";
+const SITE_URL = PROFILE.siteUrl;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
