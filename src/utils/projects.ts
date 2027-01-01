@@ -1,6 +1,7 @@
 export interface IProject {
   title: string;
   description: string;
+  highlight?: string;
   tags: string[];
   github: string;
   video: string;
@@ -10,8 +11,9 @@ export interface IProject {
 const projects: IProject[] = [
   {
     title: "Fwdly",
+    highlight: "Distributed Go",
     description:
-      "A URL-shortening platform built around independent Go services. Separates link management from latency-sensitive redirects, using PostgreSQL, Redis, and Kafka to handle persistence, caching, and asynchronous workflows, with subscription billing through Stripe.",
+      "A URL-shortening platform split into independent Go services. Isolates link management from latency-sensitive redirects—pairing PostgreSQL, Redis, and Kafka for persistence, caching, and async event pipelines, with Stripe subscription billing.",
     tags: ["Go", "Microservices", "PostgreSQL", "Redis", "Kafka", "Stripe"],
     github: "https://github.com/nikhil-thorat/fwdly",
     video: "fwdly.mp4",
@@ -19,13 +21,14 @@ const projects: IProject[] = [
   },
   {
     title: "MiniDB",
+    highlight: "2.8M reads/sec",
     description:
-      "An embedded, in-memory key-value database built from scratch in C. Combines custom memory management, cache-conscious hash tables, sharding, and O(1) LRU eviction. Benchmarked across 50 million operations, achieving approximately 1.2M writes/sec and 2.8M reads/sec.",
+      "An embedded, in-memory key-value database written from scratch in C. Combines custom memory management, cache-conscious hash tables, sharding, and O(1) LRU eviction—benchmarked across 50M ops at ~1.2M writes/sec and 2.8M reads/sec.",
     tags: [
       "C",
       "Memory Management",
-      "Hashing",
-      "Data Structures",
+      "Hash Tables",
+      "Sharding",
       "Performance",
     ],
     github: "https://github.com/nikhil-thorat/minidb",
@@ -34,14 +37,15 @@ const projects: IProject[] = [
   },
   {
     title: "Relay",
+    highlight: "CLI & Go Package",
     description:
-      "A lightweight HTTP load balancer written in Go, designed as both a standalone CLI and an embeddable package. Features modular routing strategies, backend health checks, reverse proxying, structured logging, and optional Prometheus metrics.",
+      "A lightweight HTTP load balancer in Go built to run either as a standalone CLI or an embeddable library. Supports pluggable routing strategies, active health checks, reverse proxying, structured logging, and Prometheus metrics.",
     tags: [
       "Go",
       "Reverse Proxy",
       "Load Balancing",
       "Networking",
-      "Concurrency",
+      "Prometheus",
     ],
     github: "https://github.com/nikhil-thorat/relay",
     video: "relay.mp4",
@@ -49,26 +53,23 @@ const projects: IProject[] = [
   },
   {
     title: "CHIP8",
+    highlight: "Zero-dep C",
     description:
-      "A CHIP-8 emulator implemented from scratch in C, without external dependencies. Models a virtual CPU, memory, instruction execution, display, keypad, and timers, with the emulation core decoupled from terminal I/O.",
-    tags: ["C", "Emulation", "Computer Architecture", "Low-Level Programming"],
+      "A CHIP-8 virtual machine and emulator built from scratch in C with zero external dependencies. Models the CPU, memory map, opcode fetch-decode-execute cycle, display, keypad, and timers with the core cleanly decoupled from terminal I/O.",
+    tags: ["C", "Emulation", "Computer Architecture", "Systems"],
     github: "https://github.com/nikhil-thorat/chip8",
     video: "chip8.mp4",
     featured: true,
   },
   {
     title: "Paper Pilot",
+    highlight: "Pygame Arcade",
     description:
-      "An Arcade style Game made with Pygame base on a Paper Plane which is being chased by Pencils, the main Goal is to stay alive and collect Coins which spaws randomly and If you manage to collied Pencils with each other you get Bonus points",
-    tags: [
-      "Python",
-      "Pygame",
-      "Object-Oriented Programming",
-      "Game Development",
-    ],
+      "An arcade survival game built with Python and Pygame. Pilot a paper plane through waves of pursuing pencils, weave for randomly spawned coins, and bait pencils into colliding with each other for bonus points.",
+    tags: ["Python", "Pygame", "OOP", "Game Development"],
     github: "https://github.com/nikhil-thorat/PaperPilot",
     video: "paper_pilot.mp4",
-    featured: true,
+    featured: false,
   },
 ];
 

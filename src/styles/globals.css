@@ -1,102 +1,391 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
-@plugin "@usespaceui/squircle";
 
-:root {
-    @apply bg-neutral-100;
-    @apply text-neutral-500;
-    @apply accent-yellow-400;
+@theme inline {
+  --font-sans: var(--font-general-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-gambarino), Georgia, serif;
+  --font-serif: var(--font-gambarino), Georgia, serif;
+  --font-signature: var(--font-pencerio), cursive, serif;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-    font-family: var(--font-bricolage-grotesque), sans-serif;
-    @apply text-neutral-800;
+:root {
+  /* Pure monochrome gallery system — color lives solely inside the lilies, butterfly & skill hover */
+  --surface-ground: #ffffff;
+  --surface-subtle: #f5f5f5;
+  --surface-control: #ececec;
+  --surface-control-hover: #e2e2e2;
+  --border-subtle: rgba(10, 10, 10, 0.09);
+  --border-strong: rgba(10, 10, 10, 0.2);
+
+  --ink-primary: #0a0a0a;
+  --ink-body: #333333;
+  --ink-muted: #666666;
+
+  background-color: var(--surface-ground);
+  color: var(--ink-body);
+  accent-color: var(--ink-primary);
+  caret-color: var(--ink-primary);
+  scrollbar-color: #d4d4d4 transparent;
+  scrollbar-width: thin;
+}
+
+@layer base {
+  html {
+    background-color: var(--surface-ground);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-synthesis-weight: none;
+    color: var(--ink-primary);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-synthesis-weight: none;
+}
+
+.font-signature {
+  font-family: var(--font-signature);
+  font-weight: 400;
+  font-synthesis-weight: none;
 }
 
 *::selection {
-    @apply bg-yellow-400;
-    @apply text-neutral-900;
+  background-color: rgba(10, 10, 10, 0.12);
+  color: var(--ink-primary);
+}
+
+:is(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--ink-primary);
+  outline-offset: 3px;
+}
+
+/* Custom monochrome scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d8d8d8;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a3a3a3;
+}
+
+/* Crisp editorial underline link */
+.link-editorial {
+  position: relative;
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 1px;
+  transition:
+    color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-size 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-editorial:hover,
+.link-editorial:focus-visible {
+  color: var(--ink-primary);
+  background-size: 100% 1px;
+}
+
+/* Clean monochrome Apple-style controls (zero magnetic pull) */
+.btn-primary {
+  background-color: var(--ink-primary);
+  color: #ffffff;
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-primary:hover {
+  background-color: #262626;
+}
+
+.btn-primary:active {
+  transform: scale(0.985);
+}
+
+.btn-secondary {
+  background-color: var(--surface-ground);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-strong);
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-secondary:hover {
+  background-color: var(--surface-subtle);
+  border-color: var(--ink-primary);
+}
+
+.btn-secondary:active {
+  transform: scale(0.985);
 }
 
 /* Lenis smooth scroll */
 html.lenis,
 html.lenis body {
-    height: auto;
+  height: auto;
 }
 .lenis.lenis-smooth {
-    scroll-behavior: auto !important;
+  scroll-behavior: auto !important;
 }
 .lenis.lenis-smooth [data-lenis-prevent] {
-    overscroll-behavior: contain;
+  overscroll-behavior: contain;
 }
 .lenis.lenis-stopped {
-    overflow: hidden;
-}
-
-/* Skills marquee */
-@keyframes skills-scroll {
-    from {
-        transform: translateX(0);
-    }
-    to {
-        transform: translateX(-50%);
-    }
-}
-@keyframes skills-scroll-reverse {
-    from {
-        transform: translateX(-50%);
-    }
-    to {
-        transform: translateX(0);
-    }
-}
-.skills-track {
-    display: flex;
-    align-items: center;
-    animation-name: skills-scroll;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-}
-.skills-track-reverse {
-    animation-name: skills-scroll-reverse;
-}
-.skills-row {
-    mask-image: linear-gradient(
-        to right,
-        transparent,
-        black 12%,
-        black 88%,
-        transparent
-    );
-    -webkit-mask-image: linear-gradient(
-        to right,
-        transparent,
-        black 12%,
-        black 88%,
-        transparent
-    );
-}
-@media (prefers-reduced-motion: reduce) {
-    .skills-track {
-        animation: none;
-    }
+  overflow: hidden;
 }
 
 /* Split-text masks */
 .split-word {
-    display: inline-block;
-    overflow: hidden;
-    vertical-align: top;
-    padding-bottom: 0.08em;
-    margin-bottom: -0.08em;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
 }
 .split-char {
-    display: inline-block;
-    will-change: transform;
-    text-decoration: inherit;
+  display: inline-block;
+  will-change: transform;
+}
+
+/* ============================================================
+   Kinetic Skills Marquee (GPU transform, velocity-boosted)
+   ============================================================ */
+
+@keyframes marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 9%,
+    black 91%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 9%,
+    black 91%,
+    transparent
+  );
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation-name: marquee-left;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.marquee-track-reverse {
+  animation-name: marquee-right;
+}
+
+/* ============================================================
+   Interactive Botanical Lily Sway & 3D Metallic Butterfly
+   Strictly GPU-composited transform/opacity — zero clipping
+   ============================================================ */
+
+@keyframes lily-hang-sway {
+  0%,
+  100% {
+    transform: rotate(calc(var(--sway, 1.8deg) * -1));
+  }
+  50% {
+    transform: rotate(var(--sway, 1.8deg));
+  }
+}
+
+@keyframes lily-garden-sway {
+  0%,
+  100% {
+    transform: rotate(calc(var(--sway, 1.6deg) * -1));
+  }
+  50% {
+    transform: rotate(var(--sway, 1.6deg));
+  }
+}
+
+@keyframes grass-ribbon-sway {
+  0%,
+  100% {
+    transform: skewX(calc(var(--skew, 1.6deg) * -1));
+  }
+  50% {
+    transform: skewX(var(--skew, 1.6deg));
+  }
+}
+
+.lily-sway {
+  animation: lily-hang-sway var(--dur, 6.5s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform;
+}
+
+.garden-sway {
+  animation: lily-garden-sway var(--dur, 6s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform;
+}
+
+.grass-sway {
+  transform-origin: 50% 100%;
+  animation: grass-ribbon-sway var(--dur, 6.2s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform;
+}
+
+.botanical-paused .lily-sway,
+.botanical-paused .garden-sway,
+.botanical-paused .grass-sway {
+  animation-play-state: paused;
+}
+
+/* 3D articulated metallic butterfly */
+.bf-stage {
+  perspective: 640px;
+  transform-style: preserve-3d;
+}
+
+.bf-wing-left {
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.bf-wing-right {
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+/* ============================================================
+   Signature Botanical Monograph Initial Loader
+   ============================================================ */
+
+@keyframes intro-lily-bloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.36) rotate(-14deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.015) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes intro-leaf-open {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes intro-ink-write {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transform: translateY(6px);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0% 0 0);
+    transform: translateY(0);
+  }
+}
+
+.intro-lily-bloom {
+  transform-origin: 0px 0px;
+  animation: intro-lily-bloom 1050ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.intro-leaf-left {
+  transform-origin: -16px 24px;
+  animation: intro-leaf-open 820ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+}
+
+.intro-leaf-right {
+  transform-origin: 14px 22px;
+  animation: intro-leaf-open 820ms cubic-bezier(0.22, 1, 0.36, 1) 320ms both;
+}
+
+.intro-ink-reveal {
+  animation: intro-ink-write 1100ms cubic-bezier(0.22, 1, 0.36, 1) 460ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-intro-loader] {
+    display: none !important;
+  }
+  .lily-sway,
+  .garden-sway,
+  .grass-sway,
+  .marquee-track {
+    animation: none !important;
+  }
+  .bf-wing-left {
+    transform: rotateY(-14deg) !important;
+  }
+  .bf-wing-right {
+    transform: rotateY(14deg) !important;
+  }
 }

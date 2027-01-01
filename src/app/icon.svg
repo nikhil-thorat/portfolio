@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-124 -116 248 240" fill="none">
+  <defs>
+    <linearGradient id="p1" x1="0.5" y1="1" x2="0.44" y2="0">
+      <stop offset="0%" stop-color="#96A559" />
+      <stop offset="12%" stop-color="#E15E55" />
+      <stop offset="48%" stop-color="#F38A74" />
+      <stop offset="82%" stop-color="#FBC1B2" />
+      <stop offset="100%" stop-color="#FDE7E1" />
+    </linearGradient>
+    <linearGradient id="p2" x1="0.45" y1="1" x2="0.56" y2="0">
+      <stop offset="0%" stop-color="#96A559" />
+      <stop offset="18%" stop-color="#C44A43" />
+      <stop offset="56%" stop-color="#E15E55" />
+      <stop offset="88%" stop-color="#F38A74" />
+      <stop offset="100%" stop-color="#FBC1B2" />
+    </linearGradient>
+    <radialGradient id="blush" cx="50%" cy="66%" r="54%">
+      <stop offset="0%" stop-color="#E15E55" stop-opacity="0.44" />
+      <stop offset="54%" stop-color="#F38A74" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#FDE7E1" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="throat" cx="50%" cy="50%" r="56%">
+      <stop offset="0%" stop-color="#96A559" />
+      <stop offset="52%" stop-color="#E8C478" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#F38A74" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="heart-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2B1E18" stop-opacity="0.22" />
+      <stop offset="65%" stop-color="#2B1E18" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#2B1E18" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="leaf-a" x1="0" y1="0.2" x2="1" y2="0.8">
+      <stop offset="0%" stop-color="#859358" />
+      <stop offset="52%" stop-color="#697843" />
+      <stop offset="100%" stop-color="#4D5A31" />
+    </linearGradient>
+    <linearGradient id="leaf-b" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9AA76D" />
+      <stop offset="58%" stop-color="#77864D" />
+      <stop offset="100%" stop-color="#566437" />
+    </linearGradient>
+  </defs>
+
+  <!-- Two olive-moss leaves matching LilyMark -->
+  <g transform="translate(-16 24) rotate(155) scale(0.62)">
+    <path d="M0,0 C18,-18 54,-22 92,-4 C62,10 26,14 0,0 Z" fill="url(#leaf-a)" stroke="#3A3128" stroke-width="2.2" stroke-linejoin="round" />
+  </g>
+  <g transform="translate(14 22) rotate(18) scale(0.6)">
+    <path d="M0,0 C18,-18 54,-22 92,-4 C62,10 26,14 0,0 Z" fill="url(#leaf-b)" stroke="#3A3128" stroke-width="2.2" stroke-linejoin="round" />
+  </g>
+
+  <!-- Centered Oriental Lily Bloom -->
+  <g transform="scale(0.96)">
+    <!-- Rear petals -->
+    <g>
+      <path d="M-2,-2 C-18,-26 -48,-46 -80,-40 C-100,-36 -112,-18 -114,-2 C-104,-10 -92,-8 -80,0 C-58,12 -32,16 -4,5 Z" fill="url(#p2)" stroke="#3B2822" stroke-width="2.4" stroke-linejoin="round" />
+      <path d="M-114,-2 C-108,10 -96,14 -88,6 C-96,-1 -106,-5 -114,-2 Z" fill="#C44A43" stroke="#3B2822" stroke-width="2" stroke-linejoin="round" />
+      <path d="M2,-4 C6,-36 16,-70 38,-92 C52,-104 68,-102 76,-86 C82,-70 72,-48 60,-30 C44,-8 22,4 4,2 Z" fill="url(#p1)" stroke="#3B2822" stroke-width="2.4" stroke-linejoin="round" />
+      <path d="M76,-86 C88,-76 88,-58 76,-48 C70,-56 74,-72 76,-86 Z" fill="#C44A43" stroke="#3B2822" stroke-width="2" stroke-linejoin="round" />
+      <path d="M-4,2 C-38,2 -68,14 -88,42 C-98,58 -94,84 -74,94 C-62,88 -54,76 -46,66 C-30,44 -14,24 2,8 Z" fill="url(#p2)" stroke="#3B2822" stroke-width="2.4" stroke-linejoin="round" />
+      <path d="M-74,94 C-60,100 -46,92 -44,80 C-54,85 -64,89 -74,94 Z" fill="#C44A43" stroke="#3B2822" stroke-width="2" stroke-linejoin="round" />
+    </g>
+
+    <circle cx="0" cy="0" r="30" fill="url(#heart-shadow)" />
+
+    <!-- Front petals -->
+    <g>
+      <path d="M4,-4 C34,-26 74,-32 104,-10 C120,2 124,24 114,40 C104,28 92,22 76,22 C48,22 22,18 2,8 Z" fill="url(#p1)" stroke="#3B2822" stroke-width="2.4" stroke-linejoin="round" />
+      <path d="M114,40 C110,50 98,54 92,45 C101,43 108,39 114,40 Z" fill="#C44A43" stroke="#3B2822" stroke-width="2" stroke-linejoin="round" />
+      <path d="M-6,4 C-22,34 -22,72 -4,98 C6,110 18,110 24,98 C36,74 42,44 28,16 C20,4 10,2 0,2 Z" fill="url(#p1)" stroke="#3B2822" stroke-width="2.4" stroke-linejoin="round" />
+      <path d="M0,-2 C-24,-26 -38,-58 -26,-86 C-18,-102 0,-102 10,-86 C20,-68 20,-34 6,-4 Z" fill="url(#p1)" stroke="#3B2822" stroke-width="2.4" stroke-linejoin="round" />
+      <path d="M-26,-86 C-36,-78 -38,-64 -28,-54 C-24,-64 -25,-74 -26,-86 Z" fill="#C44A43" stroke="#3B2822" stroke-width="2" stroke-linejoin="round" />
+    </g>
+
+    <!-- Soft throat & speckles -->
+    <circle cx="0" cy="-1" r="15" fill="url(#throat)" />
+    <g fill="#5C1B18" opacity="0.72">
+      <circle cx="-22" cy="-8" r="2.1" />
+      <circle cx="24" cy="-4" r="2.1" />
+      <circle cx="10" cy="26" r="2.0" />
+      <circle cx="-20" cy="18" r="2.0" />
+      <circle cx="14" cy="-22" r="2.0" />
+      <circle cx="-8" cy="-24" r="2.0" />
+    </g>
+
+    <!-- Pistil & Stamens -->
+    <path d="M0,-2 Q-6,-38 -14,-72" stroke="#91A057" stroke-width="3.2" stroke-linecap="round" />
+    <circle cx="-14" cy="-74" r="5" fill="#96A559" stroke="#3B2822" stroke-width="1.6" />
+
+    <path d="M-2,-2 Q-18,-32 -42,-52 M-1,-3 Q-10,-38 -22,-68 M1,-4 Q-2,-40 -4,-74 M2,-3 Q10,-36 18,-62 M3,-2 Q22,-28 38,-44" stroke="#91A057" stroke-width="2.4" stroke-linecap="round" />
+    <ellipse cx="-43" cy="-53" rx="7" ry="3.4" transform="rotate(-48 -43 -53)" fill="#B4481A" stroke="#3B2822" stroke-width="1.5" />
+    <ellipse cx="-23" cy="-69" rx="7" ry="3.4" transform="rotate(-28 -23 -69)" fill="#B4481A" stroke="#3B2822" stroke-width="1.5" />
+    <ellipse cx="-4" cy="-75" rx="7" ry="3.4" transform="rotate(-8 -4 -75)" fill="#B4481A" stroke="#3B2822" stroke-width="1.5" />
+    <ellipse cx="19" cy="-63" rx="7" ry="3.4" transform="rotate(22 19 -63)" fill="#B4481A" stroke="#3B2822" stroke-width="1.5" />
+    <ellipse cx="39" cy="-45" rx="7" ry="3.4" transform="rotate(46 39 -45)" fill="#B4481A" stroke="#3B2822" stroke-width="1.5" />
+  </g>
+</svg>

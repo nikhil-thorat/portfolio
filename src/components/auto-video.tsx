@@ -11,6 +11,15 @@ export default function AutoVideo(props: AutoVideoProps) {
     const el = ref.current;
     if (!el) return;
 
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (reduceMotion) {
+      el.pause();
+      return;
+    }
+
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {

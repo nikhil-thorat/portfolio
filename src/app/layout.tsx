@@ -1,42 +1,74 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
-import { SquircleProvider } from "@/components/squircle-provider";
+import localFont from "next/font/local";
 import MotionProvider from "@/components/motion-provider";
-import "@/styles/globals.css";
 import ScrollUp from "@/components/scroll-up";
+import { PROFILE } from "@/data/profile";
+import "@/styles/globals.css";
 
-const bricolageGrotesque = Bricolage_Grotesque({
-  subsets: ["latin"],
-  variable: "--font-bricolage-grotesque",
+const gambarino = localFont({
+  src: [
+    {
+      path: "../fonts/Gambarino-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+  ],
+  variable: "--font-gambarino",
+  display: "swap",
 });
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-dm-sans",
+const pencerio = localFont({
+  src: [
+    {
+      path: "../fonts/Pencerio-Hairline.woff2",
+      weight: "400",
+      style: "normal",
+    },
+  ],
+  variable: "--font-pencerio",
+  display: "swap",
 });
 
-const SITE_URL = "https://iamnikhilthorat.vercel.app";
-const SITE_NAME = "Nikhil Thorat";
-const SITE_TITLE = "Nikhil Thorat | Software Engineer";
-const SITE_DESCRIPTION =
-  "Software engineer based in Pune, India, building backend systems, developer tools and interesting problems.";
+const generalSans = localFont({
+  src: [
+    {
+      path: "../fonts/GeneralSans-Variable.woff2",
+      weight: "200 700",
+      style: "normal",
+    },
+    {
+      path: "../fonts/GeneralSans-VariableItalic.woff2",
+      weight: "200 700",
+      style: "italic",
+    },
+  ],
+  variable: "--font-general-sans",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL(PROFILE.siteUrl),
   title: {
-    default: SITE_TITLE,
-    template: `%s | ${SITE_NAME}`,
+    default: PROFILE.siteTitle,
+    template: `%s | ${PROFILE.name}`,
   },
-  description: SITE_DESCRIPTION,
-  applicationName: SITE_NAME,
-  authors: [{ name: SITE_NAME, url: SITE_URL }],
-  creator: SITE_NAME,
+  description: PROFILE.siteDescription,
+  applicationName: PROFILE.name,
+  authors: [{ name: PROFILE.name, url: PROFILE.siteUrl }],
+  creator: PROFILE.name,
   keywords: [
     "Nikhil Thorat",
-    "Software Engineer",
-    "Backend Developer",
+    "AI-Native Backend Engineer",
+    "Backend Engineer",
+    "Systems Engineer",
+    "MCA",
+    "SPPU",
+    "Department of Computer Science SPPU",
     "Go",
+    "C",
     "PostgreSQL",
+    "Redis",
+    "Kafka",
     "Pune",
     "Portfolio",
   ],
@@ -45,25 +77,16 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    url: SITE_URL,
-    siteName: SITE_NAME,
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
+    url: PROFILE.siteUrl,
+    siteName: PROFILE.name,
+    title: PROFILE.siteTitle,
+    description: PROFILE.siteDescription,
     locale: "en_US",
-    images: [
-      {
-        url: "/og.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Nikhil Thorat — Software Engineer portfolio website",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    images: ["/og.jpg"],
+    title: PROFILE.siteTitle,
+    description: PROFILE.siteDescription,
     creator: "@iamnikhilthorat",
   },
   robots: {
@@ -79,17 +102,21 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f5f5f5",
+  themeColor: "#ffffff",
   colorScheme: "light",
 };
 
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Nikhil Thorat",
-  url: SITE_URL,
-  email: "mailto:work.nikhilthorat@gmail.com",
-  jobTitle: "Software Engineer",
+  name: PROFILE.name,
+  url: PROFILE.siteUrl,
+  email: `mailto:${PROFILE.email}`,
+  jobTitle: PROFILE.role,
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: PROFILE.department,
+  },
   address: {
     "@type": "PostalAddress",
     addressLocality: "Pune",
@@ -108,20 +135,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`relative ${dmSans.className} ${dmSans.variable} ${bricolageGrotesque.variable} antialiased`}
-      >
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${generalSans.variable} ${gambarino.variable} ${pencerio.variable}`}
+    >
+      <body className="relative min-h-dvh overflow-x-clip bg-[var(--surface-ground)] font-sans text-[var(--ink-body)] antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        <SquircleProvider>
-          <MotionProvider>
-            {children}
-            <ScrollUp />
-          </MotionProvider>
-        </SquircleProvider>
+        <MotionProvider>
+          {children}
+          <ScrollUp />
+        </MotionProvider>
       </body>
     </html>
   );

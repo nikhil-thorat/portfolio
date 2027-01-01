@@ -1,42 +1,52 @@
-import Footer from "@/components/footer";
-import Header from "@/components/header";
-import Projects from "@/components/projects";
-import TopBar from "@/components/top-bar";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowLeft02Icon } from "@hugeicons/core-free-icons";
+import HangingLilies from "@/components/botanical/hanging-lilies";
+import LilyGardenFooter from "@/components/botanical/lily-garden-footer";
+import Header from "@/components/header";
+import { Icon } from "@/components/icon";
+import Projects from "@/components/projects";
 
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Systems, tools and experiments built by Nikhil Thorat, from in-memory databases to emulators and developer platforms.",
+    "Systems, developer tools, and experiments built by Nikhil Thorat, from in-memory C databases to distributed Go services.",
   alternates: { canonical: "/projects" },
   openGraph: {
-    title: "Nikhil Thorat | Projects",
+    title: "Projects | Nikhil Thorat",
     description:
-      "Systems, tools and experiments built by Nikhil Thorat, from in-memory databases to emulators and developer platforms.",
+      "Systems, developer tools, and experiments built by Nikhil Thorat, from in-memory C databases to distributed Go services.",
     url: "/projects",
-    images: [{ url: "/og.jpg", width: 1200, height: 630 }],
   },
 };
 
-function ProjectsPage() {
+export default function ProjectsPage() {
   return (
-    <main className="flex min-h-dvh flex-col">
-      <TopBar />
-      <section className="relative container mx-auto w-full max-w-3xl flex-1 px-6 sm:px-8 lg:px-0">
-        <Header />
-        <Link
-          href="/"
-          data-reveal
-          className="font-light text-base hover:text-neutral-800 hover:underline underline-offset-2 decoration-2 decoration-wavy decoration-yellow-400"
-        >
-          Back home
-        </Link>
-        <Projects />
-      </section>
-      <Footer />
-    </main>
+    <div className="relative flex min-h-dvh flex-col overflow-x-clip bg-[var(--surface-ground)]">
+      <HangingLilies compact withPerch={false} />
+
+      <main className="relative z-10 mx-auto w-full max-w-[1160px] flex-1 px-6 sm:px-10 xl:px-14">
+        <Header active="projects" />
+
+        <div className="max-w-[820px] pt-2">
+          <Link
+            href="/"
+            data-reveal
+            className="link-editorial group inline-flex items-center gap-1.5 text-sm text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+          >
+            <Icon
+              icon={ArrowLeft02Icon}
+              size={14}
+              className="transition-transform duration-200 group-hover:-translate-x-0.5"
+            />
+            <span>Back home</span>
+          </Link>
+
+          <Projects headingAs="h1" />
+        </div>
+      </main>
+
+      <LilyGardenFooter compact withPerch={false} />
+    </div>
   );
 }
-
-export default ProjectsPage;

@@ -1,16 +1,26 @@
 import type { MetadataRoute } from "next";
+import { PROFILE } from "@/data/profile";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Nikhil Thorat | Software Engineer",
-    short_name: "Nikhil Thorat",
-    description:
-      "Software engineer based in Pune, India, building backend systems, developer tools and interesting problems.",
+    name: PROFILE.siteTitle,
+    short_name: PROFILE.name,
+    description: PROFILE.siteDescription,
     start_url: "/",
     display: "standalone",
-    background_color: "#f5f5f5",
-    theme_color: "#f5f5f5",
+    background_color: "#ffffff",
+    theme_color: "#ffffff",
     icons: [
+      {
+        src: "/icon.svg",
+        sizes: "any",
+        type: "image/svg+xml",
+      },
+      {
+        src: "/apple-icon.png",
+        sizes: "180x180",
+        type: "image/png",
+      },
       {
         src: "/favicon.ico",
         sizes: "any",

@@ -2,8 +2,9 @@
 
 import * as React from "react";
 import { createPortal } from "react-dom";
+import { ArrowUpRight01Icon, GithubIcon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/icon";
 import { cn } from "@/lib/utils";
-import Link from "next/link";
 
 export type ContributionLevel = 0 | 1 | 2 | 3 | 4;
 
@@ -13,10 +14,17 @@ export type Contribution = {
   level: ContributionLevel;
 };
 
+type PeriodChoice = "last" | 2026 | 2025;
+
+const PERIODS: Array<{ value: PeriodChoice; label: string }> = [
+  { value: "last", label: "Past year" },
+  { value: 2026, label: "2026" },
+  { value: 2025, label: "2025" },
+];
+
 const DEFAULT_CELL_SIZE = 12;
 const DEFAULT_MONTHS = 12;
 const WEEKS_PER_MONTH = 365.25 / 12 / 7;
-const MIN_CARD_WIDTH = 320;
 const MIN_LABEL_WEEKS = 3;
 const gapFor = (cellSize: number) => Math.max(2, Math.round(cellSize / 4));
 const weeksFor = (months: number) =>
@@ -25,7 +33,7 @@ const weeksFor = (months: number) =>
 const useIsoLayoutEffect =
   typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;
 
-const TOOLTIP_EDGE = 8;
+const TOOLTIP_EDGE = 10;
 
 const MONTH_NAMES = [
   "Jan",
@@ -42,12 +50,13 @@ const MONTH_NAMES = [
   "Dec",
 ];
 
+// Botanical watercolor lily palette — blueish-white -> yellowish-orange -> pinkish-orange -> deep coral
 const LEVEL_CLASS: Record<ContributionLevel, string> = {
-  0: "bg-yellow-400/12",
-  1: "bg-yellow-400/30",
-  2: "bg-yellow-400/50",
-  3: "bg-yellow-400/75",
-  4: "bg-yellow-400",
+  0: "bg-[#EFEFED]",
+  1: "bg-[#C2DCF8]",
+  2: "bg-[#FAD078]",
+  3: "bg-[#F38A74]",
+  4: "bg-[#DD574E]",
 };
 
 function toMonthLabels(weeks: Contribution[][]) {
@@ -83,8 +92,8 @@ const CALENDAR_API = "https://github-contributions-api.jogruber.de/v4";
 
 type ApiDay = { date: string; count: number; level: number };
 
-async function fetchCalendar(login: string, year?: number) {
-  const res = await fetch(`${CALENDAR_API}/${login}?y=${year ?? "last"}`);
+async function fetchCalendar(login: string, period: PeriodChoice) {
+  const res = await fetch(`${CALENDAR_API}/${login}?y=${period}`);
   if (!res.ok) return null;
 
   const days: ApiDay[] = (await res.json())?.contributions ?? [];
@@ -101,31 +110,49 @@ async function fetchCalendar(login: string, year?: number) {
   }));
 }
 
-function useContributions(login?: string, year?: number) {
+function useContributions(login: string | undefined, period: PeriodChoice) {
+  const cacheRef = React.useRef<Map<string, Contribution[]>>(new Map());
   const [data, setData] = React.useState<Contribution[]>();
+  const [loading, setLoading] = React.useState(Boolean(login));
 
   React.useEffect(() => {
-    if (!login) return;
-    let active = true;
+    if (!login) {
+      setLoading(false);
+      return;
+    }
+    const key = `${login}:${period}`;
+    const cached = cacheRef.current.get(key);
+    if (cached) {
+      setData(cached);
+      setLoading(false);
+      return;
+    }
 
-    fetchCalendar(login, year)
+    let active = true;
+    setLoading(true);
+
+    fetchCalendar(login, period)
       .then((contributions) => {
-        if (active && contributions) setData(contributions);
+        if (active && contributions) {
+          cacheRef.current.set(key, contributions);
+          setData(contributions);
+        }
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => {
+        if (active) setLoading(false);
+      });
 
     return () => {
       active = false;
     };
-  }, [login, year]);
+  }, [login, period]);
 
-  return data;
+  return { data, loading };
 }
 
 function emptyDays(weeks: number): Contribution[] {
-  // Fixed UTC anchor so the server-rendered and hydrated placeholder grids
-  // always match (real dates arrive with the fetched data).
-  const today = new Date(Date.UTC(2024, 0, 1));
+  const today = new Date(Date.UTC(2026, 0, 1));
   return Array.from({ length: weeks * 7 }, (_, i) => {
     const date = new Date(today);
     date.setUTCDate(date.getUTCDate() - (weeks * 7 - 1 - i));
@@ -143,6 +170,25 @@ function toWeeks(contributions: Contribution[]) {
     weeks.push(contributions.slice(i, i + 7));
   }
   return weeks;
+}
+
+function computeStats(days: Contribution[]) {
+  let total = 0;
+  let activeDays = 0;
+  let longestStreak = 0;
+  let current = 0;
+
+  for (const d of days) {
+    total += d.count;
+    if (d.count > 0) {
+      activeDays += 1;
+      current += 1;
+      if (current > longestStreak) longestStreak = current;
+    } else {
+      current = 0;
+    }
+  }
+  return { total, activeDays, longestStreak };
 }
 
 function useFittedColumns(cellSize: number, gap: number) {
@@ -179,16 +225,16 @@ const Tooltip = ({ hovered }: { hovered: HoveredDay }) => {
 
   return createPortal(
     <div
-      className="pointer-events-none fixed z-50"
+      className="pointer-events-none fixed z-50 transition-[left,top] duration-75 ease-out"
       style={{
         left,
         top: hovered.y,
-        transform: "translate(-50%, calc(-100% - 8px))",
+        transform: "translate(-50%, calc(-100% - 10px))",
       }}
     >
       <div
         ref={ref}
-        className="whitespace-nowrap rounded-lg border border-neutral-200 bg-neutral-100 px-2 py-1 text-xs font-medium text-neutral-700 shadow-md"
+        className="whitespace-nowrap rounded-md bg-[var(--ink-primary)] px-2.5 py-1.5 text-xs font-medium tabular-nums text-white"
       >
         {describeDay(hovered.day)}
       </div>
@@ -203,12 +249,14 @@ const ContributionGrid = ({
   months,
   showMonths,
   label,
+  loading,
 }: {
   contributions: Contribution[];
   cellSize: number;
   months: number;
   showMonths: boolean;
   label: string;
+  loading: boolean;
 }) => {
   const weeks = React.useMemo(() => toWeeks(contributions), [contributions]);
   const gap = gapFor(cellSize);
@@ -219,6 +267,7 @@ const ContributionGrid = ({
   const visible = weeks.slice(-Math.min(cap, columns ?? cap));
 
   const hover = (day: Contribution) => (event: React.PointerEvent) => {
+    if (loading) return;
     const cell = event.currentTarget.getBoundingClientRect();
     setHovered({ day, x: cell.left + cell.width / 2, y: cell.top });
   };
@@ -229,18 +278,21 @@ const ContributionGrid = ({
       data-slot="github-activity-grid"
       role="img"
       aria-label={label}
-      className="relative"
+      className="relative w-full"
     >
       {showMonths && (
-        <div className="flex justify-center" style={{ gap, marginBottom: gap }}>
+        <div
+          className="flex justify-between"
+          style={{ gap, marginBottom: gap + 5 }}
+        >
           {toMonthLabels(visible).map((month, index) => (
             <div
               key={index}
-              className="relative h-3 shrink-0"
+              className="relative h-3.5 shrink-0"
               style={{ width: cellSize }}
             >
               {month && (
-                <span className="absolute left-0 top-0 text-[10px] leading-none text-neutral-500">
+                <span className="absolute top-0 left-0 text-[11px] leading-none text-[var(--ink-muted)]">
                   {month}
                 </span>
               )}
@@ -250,7 +302,7 @@ const ContributionGrid = ({
       )}
 
       <div
-        className="flex justify-center overflow-hidden"
+        className="flex justify-between py-0.5"
         style={{ gap }}
         onPointerLeave={() => setHovered(undefined)}
       >
@@ -261,8 +313,13 @@ const ContributionGrid = ({
                 key={day.date}
                 onPointerEnter={hover(day)}
                 className={cn(
-                  "shrink-0 rounded-[3px]",
-                  LEVEL_CLASS[day.level] ?? LEVEL_CLASS[0],
+                  "shrink-0 rounded-[2px] transition-transform duration-150 ease-out",
+                  loading
+                    ? "animate-pulse bg-[#e6e6e6]"
+                    : cn(
+                        LEVEL_CLASS[day.level] ?? LEVEL_CLASS[0],
+                        "hover:z-10 hover:scale-125 hover:ring-1 hover:ring-black/30",
+                      ),
                 )}
                 style={{ width: cellSize, height: cellSize }}
               />
@@ -271,15 +328,14 @@ const ContributionGrid = ({
         ))}
       </div>
 
-      {hovered && <Tooltip hovered={hovered} />}
+      {hovered && !loading && <Tooltip hovered={hovered} />}
     </div>
   );
 };
 
-export type GitHubActivityProps = React.ComponentProps<"div"> & {
+export type GitHubActivityProps = React.ComponentProps<"section"> & {
   username?: string;
   contributions?: Contribution[];
-  year?: number;
   cellSize?: number;
   months?: number;
   showMonths?: boolean;
@@ -289,17 +345,17 @@ const GitHubActivity = ({
   className,
   username,
   contributions: contributionsProp = [],
-  year,
   cellSize = DEFAULT_CELL_SIZE,
   months = DEFAULT_MONTHS,
   showMonths = false,
   style,
   ...props
 }: GitHubActivityProps) => {
+  const [period, setPeriod] = React.useState<PeriodChoice>("last");
   const shouldFetch = contributionsProp.length === 0;
-  const fetched = useContributions(
+  const { data: fetched, loading } = useContributions(
     shouldFetch ? username : undefined,
-    shouldFetch ? year : undefined,
+    period,
   );
   const placeholder = React.useMemo(
     () => (username ? emptyDays(weeksFor(months)) : []),
@@ -310,56 +366,140 @@ const GitHubActivity = ({
     ? contributionsProp
     : (fetched ?? placeholder);
 
-  const total = React.useMemo(
-    () => contributions.reduce((sum, day) => sum + day.count, 0),
+  const { total, activeDays, longestStreak } = React.useMemo(
+    () => computeStats(contributions),
     [contributions],
   );
 
-  const firstYear = Number(contributions[0]?.date.slice(0, 4));
-  const lastYear = Number(contributions.at(-1)?.date.slice(0, 4));
-  const displayYear =
-    year ??
-    (Number.isFinite(lastYear) && firstYear === lastYear ? lastYear : null);
-  const heading = `${total.toLocaleString()} contributions${
-    displayYear
-      ? ` in ${displayYear}`
-      : contributions.length
-        ? " in the last year."
-        : ""
-  }`;
-
-  const gap = gapFor(cellSize);
-  const columns = Math.min(
-    Math.ceil(contributions.length / 7),
-    weeksFor(months),
-  );
-  const width = Math.max(MIN_CARD_WIDTH, columns * (cellSize + gap) - gap);
+  const periodLabel = period === "last" ? "in the last year" : `in ${period}`;
+  const accessibleLabel = `${total.toLocaleString()} GitHub contributions ${periodLabel}`;
 
   return (
-    <div
+    <section
+      id="github-activity"
+      data-chapter
       data-slot="github-activity"
-      className={cn("relative max-w-full overflow-hidden", className)}
-      style={{ width, ...style }}
+      className={cn("scroll-mt-16 py-16 sm:py-24", className)}
+      style={style}
       {...props}
     >
-      <p className="mb-3 text-sm sm:mb-4 sm:text-base">
-        {heading} Source{" "}
-        <Link
-          className="text-neutral-800 hover:underline underline-offset-2 decoration-2 decoration-wavy decoration-yellow-400"
-          href={"https://github.com/nikhil-thorat"}
-        >
-          GitHub
-        </Link>
-      </p>
+      <div
+        data-reveal
+        className="flex flex-col gap-4 border-b border-[var(--border-subtle)] pb-5 sm:flex-row sm:items-end sm:justify-between"
+      >
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <h2 className="font-display text-[clamp(2.1rem,3.1vw,2.75rem)] font-bold leading-[1.08] text-[var(--ink-primary)]">
+            GitHub Activity
+          </h2>
+          {username && (
+            <a
+              href={`https://github.com/${username}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-editorial group inline-flex items-center gap-1 text-[0.8125rem] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+            >
+              <Icon icon={GithubIcon} size={14} />
+              <span>@{username}</span>
+              <Icon
+                icon={ArrowUpRight01Icon}
+                size={13}
+                className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </a>
+          )}
+        </div>
 
-      <ContributionGrid
-        contributions={contributions}
-        cellSize={cellSize}
-        months={months}
-        showMonths={showMonths}
-        label={heading}
-      />
-    </div>
+        {/* Interactive live year toggle */}
+        <div
+          role="tablist"
+          aria-label="Contribution time range"
+          className="flex shrink-0 items-center gap-5"
+        >
+          {PERIODS.map((p) => {
+            const active = period === p.value;
+            return (
+              <button
+                key={String(p.value)}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setPeriod(p.value)}
+                className={`relative cursor-pointer whitespace-nowrap pb-1 text-[0.8125rem] font-normal tabular-nums transition-colors ${
+                  active
+                    ? "text-[var(--ink-primary)]"
+                    : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                }`}
+              >
+                <span>{p.label}</span>
+                <span
+                  aria-hidden="true"
+                  className={`absolute right-0 bottom-0 left-0 h-[1.5px] bg-[var(--ink-primary)] transition-transform duration-250 ease-out ${
+                    active ? "scale-x-100" : "scale-x-0"
+                  }`}
+                />
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Live derived telemetry + sculpted monochrome heatmap */}
+      <div data-reveal className="pt-8">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+          <div className="flex flex-wrap items-baseline gap-x-9 gap-y-3">
+            <div>
+              <p className="font-sans text-[1.75rem] font-normal leading-none tabular-nums tracking-[-0.02em] text-[var(--ink-primary)]">
+                {loading ? "—" : total.toLocaleString()}
+              </p>
+              <p className="mt-1.5 text-[0.75rem] font-light text-[var(--ink-muted)]">
+                Contributions {periodLabel}
+              </p>
+            </div>
+            <div>
+              <p className="font-sans text-[1.75rem] font-normal leading-none tabular-nums tracking-[-0.02em] text-[var(--ink-primary)]">
+                {loading ? "—" : activeDays}
+              </p>
+              <p className="mt-1.5 text-[0.75rem] font-light text-[var(--ink-muted)]">
+                Active days
+              </p>
+            </div>
+            <div>
+              <p className="font-sans text-[1.75rem] font-normal leading-none tabular-nums tracking-[-0.02em] text-[var(--ink-primary)]">
+                {loading ? "—" : `${longestStreak}d`}
+              </p>
+              <p className="mt-1.5 text-[0.75rem] font-light text-[var(--ink-muted)]">
+                Longest streak
+              </p>
+            </div>
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="flex items-center gap-1.5 text-[11px] text-[var(--ink-muted)]"
+          >
+            <span>Less</span>
+            {([0, 1, 2, 3, 4] as ContributionLevel[]).map((level) => (
+              <span
+                key={level}
+                className={cn("h-2.5 w-2.5 rounded-[2px]", LEVEL_CLASS[level])}
+              />
+            ))}
+            <span>More</span>
+          </div>
+        </div>
+
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-4 sm:p-6">
+          <ContributionGrid
+            contributions={contributions}
+            cellSize={cellSize}
+            months={months}
+            showMonths={showMonths}
+            label={accessibleLabel}
+            loading={loading && shouldFetch && !fetched}
+          />
+        </div>
+      </div>
+    </section>
   );
 };
 
